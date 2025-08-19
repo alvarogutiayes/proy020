@@ -1,0 +1,28 @@
+<div>Hola {{ persona.nombre }} {{ persona.apellido }}</div>
+
+<h1>Maestro</h1>
+
+<ul>
+  <li *ngFor="let p of personas" (click)="persona = p">
+    {{ p.id }} -
+    {{ p.nombre }} {{ p.apellido }}
+  </li>
+
+  <button (click)="personas.push({ id: personas.length + 1, nombre: '', apellido: '' })">
+    Agregar Persona
+  </button>
+</ul>
+
+
+
+
+<h1>Detalles</h1>
+
+
+<input type="text" [(ngModel)]="persona.id" type="hidden">
+
+<label for="nombre">Nombre:</label>
+<input id="name" type="text" [(ngModel)]="persona.nombre">
+
+<label for="apellido">Apellido:</label>
+<input id="apellido" type="text" [(ngModel)]="persona.apellido">
